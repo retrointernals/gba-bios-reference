@@ -1,0 +1,37 @@
+# Never distribute the BIOS or its disassembly
+gba_bios.bin
+*.bin
+*.gba
+*_disasm.txt
+*.lst
+disasm/
+
+TODO.md
+
+# --- Clean-room: analysis-side artifacts (never commit) ---
+# Decompilation / disassembly output reproduces the copyrighted BIOS code
+# expression. It belongs on the "analysis" side of the clean-room wall only;
+# the clean behavioral spec (docs/) must not contain or depend on it. All of
+# these are regenerable from the BIOS binary at any time.
+results/ghidra_static_notes.txt
+ghidra_static_notes.txt
+*_decomp.txt
+*_decomp_out.txt
+*_thumb_out.txt
+tools/ghidra/
+# Ghidra projects / any embedded copy of the BIOS image
+*.gpr
+*.rep/
+.ghidra/
+*.gzf
+
+# Build artifacts and OS noise
+worker/build/
+.DS_Store
+
+# MkDocs static-site build output and tooling caches
+site/
+_site/
+.cache/
+__pycache__/
+.venv/

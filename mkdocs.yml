@@ -1,0 +1,129 @@
+# MkDocs configuration — GBA BIOS Reference static site.
+# Build:  mkdocs build --strict     Serve locally:  mkdocs serve
+site_name: GBA BIOS Reference
+site_description: >-
+  An independent, clean-room behavioral reference for the Game Boy Advance BIOS —
+  per-SWI edge cases, extracted constants, and hardware-measured cycle counts.
+site_author: GBA BIOS Reference contributors
+
+site_url: https://retrointernals.github.io/gba-bios-reference/
+repo_url: https://github.com/retrointernals/gba-bios-reference
+repo_name: retrointernals/gba-bios-reference
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
+# The page template is scaffolding, not content — keep it out of the built site.
+exclude_docs: |
+  _template.md
+
+theme:
+  name: material
+  language: en
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tracking
+    - navigation.top
+    - navigation.sections
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tooltips
+    - content.action.edit
+    - content.action.view
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Overview:
+      - SWI Map (vector + jump table): 00_swi_map.md
+      - What this adds over GBATEK: 01_value_over_gbatek.md
+      - IRQ Dispatcher / Boot / IWRAM: 10_irq_boot_and_iwram.md
+      - Multiboot Protocol (host view): multiboot_protocol.md
+      - Hardware Verification Checklist: 02_hardware_verification_checklist.md
+  - BIOS Functions (SWIs):
+      - "SWI 0x00 — SoftReset": swi_00_softreset.md
+      - "SWI 0x01 — RegisterRamReset": swi_01_registerramreset.md
+      - "SWI 0x02 — Halt": swi_02_halt.md
+      - "SWI 0x03 — Stop / Sleep": swi_03_stop.md
+      - "SWI 0x04 — IntrWait": swi_04_intrwait.md
+      - "SWI 0x05 — VBlankIntrWait": swi_05_vblankintrwait.md
+      - "SWI 0x06 — Div": swi_06_div.md
+      - "SWI 0x07 — DivArm": swi_07_divarm.md
+      - "SWI 0x08 — Sqrt": swi_08_sqrt.md
+      - "SWI 0x09 — ArcTan": swi_09_arctan.md
+      - "SWI 0x0A — ArcTan2": swi_0A_arctan2.md
+      - "SWI 0x0B — CpuSet": swi_0B_CpuSet.md
+      - "SWI 0x0C — CpuFastSet": swi_0C_CpuFastSet.md
+      - "SWI 0x0D — GetBiosChecksum": swi_0D_getbioschecksum.md
+      - "SWI 0x0E — BgAffineSet": swi_0E_BgAffineSet.md
+      - "SWI 0x0F — ObjAffineSet": swi_0F_ObjAffineSet.md
+      - "SWI 0x10 — BitUnPack": swi_10_BitUnPack.md
+      - "SWI 0x11 — LZ77UnCompWram": swi_11_lz77uncompwram.md
+      - "SWI 0x12 — LZ77UnCompVram": swi_12_lz77uncompvram.md
+      - "SWI 0x13 — HuffUnComp": swi_13_huffuncomp.md
+      - "SWI 0x14 — RLUnCompWram": swi_14_rluncompwram.md
+      - "SWI 0x15 — RLUnCompVram": swi_15_rluncompvram.md
+      - "SWI 0x16 — Diff8bitUnFilterWram": swi_16_diff8bitunfilterwram.md
+      - "SWI 0x17 — Diff8bitUnFilterVram": swi_17_diff8bitunfiltervram.md
+      - "SWI 0x18 — Diff16bitUnFilter": swi_18_diff16bitunfilter.md
+      - "SWI 0x19 — SoundBias": swi_19_soundbias.md
+      - "SWI 0x1A — SoundDriverInit": swi_1a_sounddriverinit.md
+      - "SWI 0x1B — SoundDriverMode": swi_1b_sounddrivermode.md
+      - "SWI 0x1C — SoundDriverMain": swi_1c_sounddrivermain.md
+      - "SWI 0x1D — SoundDriverVSync": swi_1d_sounddrivervsync.md
+      - "SWI 0x1E — SoundChannelClear": swi_1e_soundchannelclear.md
+      - "SWI 0x1F — MidiKey2Freq": swi_1f_midikey2freq.md
+      - "SWI 0x20 — SoundWhatever0 (MusicPlayerOpen / MPlayOpen)": swi_20_soundwhatever0.md
+      - "SWI 0x21 — SoundWhatever1 (MusicPlayerStart / MPlayStart)": swi_21_soundwhatever1.md
+      - "SWI 0x22 — SoundWhatever2 (MusicPlayerStop / MPlayStop)": swi_22_soundwhatever2.md
+      - "SWI 0x23 — SoundWhatever3 (MusicPlayerContinue / MPlayContinue)": swi_23_soundwhatever3.md
+      - "SWI 0x24 — SoundWhatever4 (MusicPlayerFadeOut / MPlayFadeOut)": swi_24_soundwhatever4.md
+      - "SWI 0x25 — MultiBoot": swi_25_multiboot.md
+      - "SWI 0x26 — HardReset": swi_26_hardreset.md
+      - "SWI 0x27 — CustomHalt": swi_27_customhalt.md
+      - "SWI 0x28 — SoundDriverVSyncOff": swi_28_sounddrivervsyncoff.md
+      - "SWI 0x29 — SoundDriverVSyncOn": swi_29_sounddrivervsyncon.md
+      - "SWI 0x2A — SoundGetJumpList": swi_2a_soundgetjumplist.md

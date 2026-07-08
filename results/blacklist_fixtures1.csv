@@ -1,0 +1,19 @@
+swi,test,raw_cycles,finding
+0x02,Halt wake TM2 300ms IME=0,72,halted ~0.0ms; woke with IME=0; IME after=0
+0x02,Halt wake TM2 150ms IME=0,72,halted ~0.0ms; woke with IME=0; IME after=0
+0x27,CustomHalt r2=0 wake TM2 300ms,68,halted ~0.0ms (same as Halt)
+0x04,IntrWait r0=1 TIMER2 (TM2 300ms),839179,waited ~50.0ms; IME left =1; BIOS_IF consumed (0x20)
+0x04,"IntrWait r0=0, flag pre-set",95,"immediate return (95 cyc, no halt); flag consumed (BIOS_IF=0x0); IME=1"
+0x04,"IntrWait r0=0, flag clear (TM2 300ms)",933104,halted ~55.6ms then returned
+0x05,VBlankIntrWait run 0,227255,returned after ~13.55ms (<= 1 frame 16.74ms)
+0x05,VBlankIntrWait run 1,123218,returned after ~7.34ms (<= 1 frame 16.74ms)
+0x05,VBlankIntrWait run 2,32552,returned after ~1.94ms (<= 1 frame 16.74ms)
+0x02,Halt 4s,72,halted ~0ms of 4.0s TM2 period; woke with IME=0; IF.TM2 stayed set (0x20)
+0x02,Halt 2s,72,halted ~0ms of 2.0s TM2 period; woke with IME=0; IF.TM2 stayed set (0x20)
+0x27,CustomHalt r2=0 4s,68,halted ~0ms of 4.0s TM2 period; woke with IME=0; IF.TM2 stayed set (0x20)
+0x02,Halt TM2 4s period,28850098,halted ~1720ms of the 4.0s timer period; woke with IME=0; IF.TM2 left set (0x20)
+0x02,Halt TM2 2s period,72,halted ~0ms of the 2.0s timer period; woke with IME=0; IF.TM2 left set (0x20)
+0x27,CustomHalt r2=0 TM2 4s,28712181,halted ~1711ms of the 4.0s timer period; woke with IME=0; IF.TM2 left set (0x20)
+0x03,"Stop, keypad wake (KEYCNT=0x43FF any-key, IE=keypad, IME=0)",57314,"woke on button press after tens of seconds of wall time, but only 57314 cycles were counted by TM0/TM1 — system timers are frozen during Stop; IF.keypad left set (0x1000)"
+0x00,"SoftReset, flag@0x03007FFA=1",-,"worker restarted at 0x02000000 (re-sync OK); IWRAM 0x03007E00 cleared (0x0000), 0x03007DFE untouched (0x1357), EWRAM survived (0xCAFE)"
+0x26,HardReset,-,GBA returned to BIOS boot (intro + multiboot wait); re-multiboot succeeded without power cycle
